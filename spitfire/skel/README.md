@@ -5,7 +5,7 @@ Thank you for trying d77void spitfire edition.
 This ISO uses spitfire — a dwm-spirited tiling Wayland compositor with a
 live-reloadable Lua config (no recompile needed, just `spitfirectl reload`)
 — together with Quickshell (Utumno, my quickshell approach for spitfire),
-driven through the same qsd77 CLI as the qsd77 edition.
+driven through the qsd77 CLI.
 
 To install use Calamares from the menu.
 
