@@ -319,19 +319,20 @@ include_niri() {
 }
 
 include_pmmac() {
-	# pmMac's own installer: the shell in /usr/share/quickshell/pmmac, the
-	# pmmac command in /usr/bin and the pinned, checksummed WhiteSur-pmMac
-	# icon theme (downloaded at build time) in /usr/share/icons.
-	make -C ./common/pmmac install DESTDIR="$INCLUDEDIR"
+	# pmMac itself comes from the pmmac package (d77 repo): the shell in
+	# /usr/share/quickshell/pmmac, the pmmac command, pmMac Files and the
+	# WhiteSur-pmMac icon theme.
 	# Default wallpaper: the skel's ~/.local/state/pmmac/wallpaper.json points
 	# at this copy, so the first login already has a wallpaper and palette.
 	# The picker's wallpapers come with the skel (~/Wallpaper).
 	mkdir -p "$INCLUDEDIR"/usr/share/backgrounds
 	cp ./pmmac/skel/Wallpaper/wall_macos2.jpg "$INCLUDEDIR"/usr/share/backgrounds/d77void-pmmac.jpg
-	# The dock pins LibreWolf, which musl builds don't have.
+	# The dock's default pins include LibreWolf, which musl builds don't
+	# have. Saved pins take precedence over the package's defaults.
 	if [ -n "$MUSL" ]; then
-		sed -i 's/librewolf\.desktop/firefox.desktop/g; s/"LibreWolf"/"firefox"/' \
-			"$INCLUDEDIR"/usr/share/quickshell/pmmac/Settings.qml
+		mkdir -p "$INCLUDEDIR"/etc/skel/.local/state/pmmac
+		printf '%s\n' '["pmmac-files.desktop","firefox.desktop","Alacritty.desktop"]' \
+			> "$INCLUDEDIR"/etc/skel/.local/state/pmmac/dock-pins.json
 	fi
 }
 
@@ -678,8 +679,8 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			PMMAC=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty amorphis awww gnome-keyring grim gtk+3 gtk-update-icon-cache ImageMagick mate-polkit matugen network-manager-applet niri-d77 niri-settings pavucontrol python3 qsd77 quickshell qt5-wayland qt6-multimedia qt6-wayland swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
-			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet niri-d77 niri-settings ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
+			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		openbox)
 			COMMON=yes

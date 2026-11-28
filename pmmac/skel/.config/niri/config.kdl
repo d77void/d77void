@@ -270,3 +270,7 @@ include "pmmac/binds.kdl"
 // pmMac: starts the shell at login and adds its shortcuts (search, control
 // center, wallpaper, session menu, lock screen, volume and brightness keys).
 include "/usr/share/quickshell/pmmac/niri-pmmac.kdl"
+
+// pmMac's window look: rounded corners, soft shadows, and a thin glass
+// edge instead of the focus ring. Settings after this line still win.
+include "/usr/share/quickshell/pmmac/colours-pmMac.kdl"

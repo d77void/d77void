@@ -6,6 +6,10 @@ This ISO uses niri together with pmMac, a Quickshell desktop shell with a
 dock, a top bar, application search, a control center, a wallpaper picker and
 a lock screen.
 
+pmMac Files, the first app in the dock, is pmMac's file manager. The colored
+orb at the right of the top bar opens an assistant that runs on this computer
+through Ollama; it downloads a small model the first time.
+
 To install use Calamares from the menu.
 
 ## Keybinds

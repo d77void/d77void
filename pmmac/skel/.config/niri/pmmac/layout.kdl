@@ -1,19 +1,7 @@
-// Gaps, borders and rounded corners for the pmMac look.
-layout {
-    gaps 4
-
-    border {
-        width 2
-    }
-
-    focus-ring {
-        width 2
-    }
-}
-
+// Layout additions to pmMac's window look, which colours-pmMac.kdl (included
+// at the end of config.kdl) provides: gaps, borders, shadows and rounded
+// corners.
 window-rule {
-    geometry-corner-radius 12
-    clip-to-geometry true
     tiled-state true
     draw-border-with-background false
 }
