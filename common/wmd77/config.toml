@@ -53,6 +53,11 @@ action = "spawn"
 arg = "qsd77 session -c atg"
 
 [[bind]]
+key = "M-n"
+action = "spawn"
+arg = "kantele-shell dashboard"
+
+[[bind]]
 key = "M-r"
 action = "spawn"
 arg = "d77run"
