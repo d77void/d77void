@@ -13,4 +13,10 @@ xcompmgr -c -f -n &
 amorphis-idle &
 redshift -P -l 41.16:-8.62 &
 ~/.auto.sh &
-QT_QPA_PLATFORM=xcb XDG_CONFIG_DIRS="/usr/share:${XDG_CONFIG_DIRS:-/etc/xdg}" qs -n -d -c atg
+# The shell: through Kantele when it is installed, so it can be changed or
+# turned off there (the skel picks ATG); ATG itself otherwise.
+if command -v kantele-shell >/dev/null 2>&1; then
+	kantele-shell start
+else
+	QT_QPA_PLATFORM=xcb XDG_CONFIG_DIRS="/usr/share:${XDG_CONFIG_DIRS:-/etc/xdg}" qs -n -d -c atg
+fi
