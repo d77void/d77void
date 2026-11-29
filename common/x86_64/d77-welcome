@@ -9,6 +9,7 @@ password via a SUDO_ASKPASS helper instead of a terminal prompt.
 
 import os
 import re
+import shutil
 import sys
 import grp
 import stat
@@ -31,6 +32,18 @@ def find_libdir():
     if os.path.isdir(local):
         return local
     return installed
+
+
+def browser_summary():
+    """The Firefox item's text, naming the browser this edition shipped
+    (Brave on most, LibreWolf on Plasma and pmMac)."""
+    for command, name in (("brave-browser-stable", "Brave"), ("librewolf", "LibreWolf")):
+        if shutil.which(command):
+            return (f"d77void ships with {name}, a privacy-focused web browser. "
+                    "Install Firefox as well?")
+    if shutil.which("firefox"):
+        return "Firefox is already installed. Install it again if it was removed?"
+    return "Install the Firefox web browser?"
 
 
 LIBDIR = find_libdir()
@@ -173,10 +186,7 @@ STEPS = [
             {
                 "id": "install-firefox",
                 "title": "Firefox",
-                "summary": (
-                    "d77void ships with brave-browser, a privacy-focused "
-                    "web browser. Install Firefox as well?"
-                ),
+                "summary": browser_summary(),
                 "packages": ["firefox"],
                 "script": "install-firefox",
                 "requires_root": True,
