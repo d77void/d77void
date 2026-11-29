@@ -676,10 +676,17 @@ build_variant() {
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		pmmac)
+			# spitfire with pmMac: pmMac picks its spitfire backend from
+			# XDG_CURRENT_DESKTOP, and the skel's config.lua loads pmMac's
+			# shortcuts and window look. spitfire-portals.conf (shipped by the
+			# spitfire package) sends screenshots and screen sharing to the wlr
+			# portal and Secret to gnome-keyring; slurp is for pmMac's
+			# selection screenshots. spitfire runs X11 apps through
+			# xwayland-satellite when it's installed, as Niri did.
 			COMMON=yes
 			GREETD=yes
 			PMMAC=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet niri-d77 niri-settings ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland slurp spitfire swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		openbox)
