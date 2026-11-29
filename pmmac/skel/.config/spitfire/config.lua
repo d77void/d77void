@@ -21,6 +21,18 @@ end
 spitfire.keyboard = { layout = xkb.layout, variant = xkb.variant, model = xkb.model,
   options = xkb.options, repeat_delay = 600, repeat_rate = 25 }
 spitfire.focus_follows_mouse = false
+
+-- What the Niri config's environment {} set: Qt apps follow the GTK theme
+-- and use Wayland, Electron apps run on Wayland, and scripts know the
+-- terminal. Every app spitfire starts inherits these (spitfire 0.9.6+).
+spitfire.environment = {
+  QT_QPA_PLATFORM = "wayland;xcb",
+  QT_QPA_PLATFORMTHEME = "gtk3",
+  QT_QPA_PLATFORMTHEME_QT6 = "gtk3",
+  ELECTRON_OZONE_PLATFORM_HINT = "auto",
+  TERMINAL = "alacritty",
+}
+
 spitfire.anim = { enabled = true, duration = 200 }
 
 -- Applications
