@@ -823,6 +823,14 @@ build_variant() {
 		;;
 	esac
 
+	# Void builds ollama for glibc only (archs="x86_64 aarch64"), so musl
+	# images leave it out, service included: the shells' AI panels then
+	# just find no Ollama to talk to.
+	if [ -n "$MUSL" ]; then
+		PKGS=" $PKGS "; PKGS="${PKGS// ollama / }"
+		SERVICES=" $SERVICES "; SERVICES="${SERVICES// ollama / }"
+	fi
+
 	if [ -n "$LIGHTDM_SESSION" ]; then
 		mkdir -p "$INCLUDEDIR"/etc/lightdm
 		echo "$LIGHTDM_SESSION" > "$INCLUDEDIR"/etc/lightdm/.session
