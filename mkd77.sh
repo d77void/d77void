@@ -703,7 +703,7 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			PMMAC=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland slurp spitfire swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xwayland-satellite"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick kantele mate-polkit network-manager-applet ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland slurp spitfire swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		openbox)
