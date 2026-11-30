@@ -32,6 +32,10 @@ super + d, super + tab or super + ctrl + o -> overview
 
 super + q -> close window
 
+super + shift + f -> fullscreen (spitfire 0.10+)
+
+super + shift + / -> show the hotkeys (spitfire 0.10+)
+
 super + left/right (or j/k) -> focus the previous/next window
 
 super + shift + left/right (or h/l) -> move the window back/forward

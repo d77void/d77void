@@ -36,45 +36,47 @@ spitfire.environment = {
 spitfire.anim = { enabled = true, duration = 200 }
 
 -- Applications
-spitfire.bind("Mod4", "t", function() spitfire.spawn("alacritty") end)
+spitfire.bind("Mod4", "t", function() spitfire.spawn("alacritty") end, "Open a terminal")
 spitfire.bind("Mod4", "Return", function() spitfire.spawn("alacritty") end)
-spitfire.bind("Mod4", "o", function() spitfire.spawn("d77run") end)
+spitfire.bind("Mod4", "o", function() spitfire.spawn("d77run") end, "Run dialog")
 spitfire.bind("Ctrl+Alt", "Delete", function() spitfire.spawn("alacritty -e htop") end)
 
 -- pmMac panels (the Mod+Ctrl variants come from spitfire-pmmac.lua)
-spitfire.bind("Mod4", "space", function() spitfire.spawn("qsd77 launcher -c pmmac") end)
-spitfire.bind("Mod4", "a", function() spitfire.spawn("qsd77 dashboard -c pmmac") end)
-spitfire.bind("Mod4", "y", function() spitfire.spawn("qsd77 wallpaper -c pmmac") end)
-spitfire.bind("Mod4", "x", function() spitfire.spawn("qsd77 session -c pmmac") end)
+spitfire.bind("Mod4", "space", function() spitfire.spawn("qsd77 launcher -c pmmac") end, "Search")
+spitfire.bind("Mod4", "a", function() spitfire.spawn("qsd77 dashboard -c pmmac") end, "Control Center")
+spitfire.bind("Mod4", "y", function() spitfire.spawn("qsd77 wallpaper -c pmmac") end, "Wallpapers")
+spitfire.bind("Mod4", "x", function() spitfire.spawn("qsd77 session -c pmmac") end, "Session menu")
 
 -- Overview
-spitfire.bind("Mod4", "d", function() spitfire.workspace.toggle_overview() end)
+spitfire.bind("Mod4", "d", function() spitfire.workspace.toggle_overview() end, "Overview")
 spitfire.bind("Mod4", "Tab", function() spitfire.workspace.toggle_overview() end)
 
 -- Session
-spitfire.bind("Mod4+Shift", "e", function() spitfire.quit() end)
-spitfire.bind("Mod4+Shift", "r", function() spitfire.reload() end)
+spitfire.bind("Mod4+Shift", "e", function() spitfire.quit() end, "Quit spitfire")
+spitfire.bind("Mod4+Shift", "r", function() spitfire.reload() end, "Reload the configuration")
+spitfire.bind("Mod4+Shift", "slash", function() spitfire.hotkeys() end, "Show these hotkeys")
 spitfire.bind("", "XF86AudioMicMute", function() spitfire.spawn("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") end)
 
 -- Windows
-spitfire.bind("Mod4", "q", function() spitfire.window.close() end)
-spitfire.bind("Mod4", "Right", function() spitfire.window.focus_next() end)
-spitfire.bind("Mod4", "Left", function() spitfire.window.focus_prev() end)
+spitfire.bind("Mod4", "q", function() spitfire.window.close() end, "Close the window")
+spitfire.bind("Mod4+Shift", "f", function() spitfire.window.toggle_fullscreen() end, "Fullscreen")
+spitfire.bind("Mod4", "Right", function() spitfire.window.focus_next() end, "Focus the next window")
+spitfire.bind("Mod4", "Left", function() spitfire.window.focus_prev() end, "Focus the previous window")
 spitfire.bind("Mod4", "j", function() spitfire.window.focus_next() end)
 spitfire.bind("Mod4", "k", function() spitfire.window.focus_prev() end)
-spitfire.bind("Mod4+Shift", "Right", function() spitfire.window.swap_next() end)
-spitfire.bind("Mod4+Shift", "Left", function() spitfire.window.swap_prev() end)
+spitfire.bind("Mod4+Shift", "Right", function() spitfire.window.swap_next() end, "Move the window forward")
+spitfire.bind("Mod4+Shift", "Left", function() spitfire.window.swap_prev() end, "Move the window back")
 spitfire.bind("Mod4+Shift", "l", function() spitfire.window.swap_next() end)
 spitfire.bind("Mod4+Shift", "h", function() spitfire.window.swap_prev() end)
 spitfire.bind("Alt", "Tab", function() spitfire.window.focus_next() end)
 spitfire.bind("Alt+Shift", "Tab", function() spitfire.window.focus_prev() end)
 
 -- Layouts: tile (master and stack), monocle, fibonacci, floating.
-spitfire.bind("Mod4", "f", function() spitfire.layout.set("monocle") end)
-spitfire.bind("Mod4", "w", function() spitfire.layout.cycle() end)
-spitfire.bind("Mod4+Shift", "t", function() spitfire.layout.set("floating") end)
-spitfire.bind("Mod4", "l", function() spitfire.mfact.inc(0.05) end)
-spitfire.bind("Mod4", "h", function() spitfire.mfact.inc(-0.05) end)
+spitfire.bind("Mod4", "f", function() spitfire.layout.set("monocle") end, "Monocle layout")
+spitfire.bind("Mod4", "w", function() spitfire.layout.cycle() end, "Next layout")
+spitfire.bind("Mod4+Shift", "t", function() spitfire.layout.set("floating") end, "Floating layout")
+spitfire.bind("Mod4", "l", function() spitfire.mfact.inc(0.05) end, "Wider main area")
+spitfire.bind("Mod4", "h", function() spitfire.mfact.inc(-0.05) end, "Narrower main area")
 spitfire.bind("Mod4", "Equal", function() spitfire.mfact.inc(0.05) end)
 spitfire.bind("Mod4", "Minus", function() spitfire.mfact.inc(-0.05) end)
 spitfire.bind("Mod4", "i", function() spitfire.nmaster.inc(1) end)
