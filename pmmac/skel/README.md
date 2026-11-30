@@ -44,7 +44,9 @@ alt + tab -> next window
 
 super + f -> one window at a time (monocle)
 
-super + w -> cycle layouts (tile, floating, fibonacci, monocle)
+super + w -> cycle layouts (tile, fibonacci, monocle, paper, floating)
+
+super + ctrl + p -> paper (scrolling) layout; super + r -> column width there
 
 super + l / super + h (or = / -) -> wider/narrower main area
 
