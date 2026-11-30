@@ -82,6 +82,10 @@ set by the installer. pmMac's own shortcuts come from
 corners, shadows, blur) from /usr/share/quickshell/pmmac/colours-pmMac.lua,
 both loaded at the end of config.lua; settings written after them win.
 
+Workspaces start in the paper (scrolling) layout, as on Niri; set
+`spitfire.layout.default` in config.lua to "tile", "monocle" or another
+layout to change that.
+
 Wallpapers are picked from ~/Wallpaper; the first login starts with
 wall_macos2.jpg. Dock pins, the wallpaper folder,
 opacity, blur and dock behaviour are set in

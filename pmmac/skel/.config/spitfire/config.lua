@@ -35,6 +35,10 @@ spitfire.environment = {
 
 spitfire.anim = { enabled = true, duration = 200 }
 
+-- Every workspace starts in the scrolling "paper" layout, as on Niri
+-- (spitfire 0.10+). Mod+W cycles through the others.
+spitfire.layout.default = "paper"
+
 -- Applications
 spitfire.bind("Mod4", "t", function() spitfire.spawn("alacritty") end, "Open a terminal")
 spitfire.bind("Mod4", "Return", function() spitfire.spawn("alacritty") end)
