@@ -327,6 +327,12 @@ include_pmmac() {
 	# The picker's wallpapers come with the skel (~/Wallpaper).
 	mkdir -p "$INCLUDEDIR"/usr/share/backgrounds
 	cp ./pmmac/skel/Wallpaper/wall_macos2.jpg "$INCLUDEDIR"/usr/share/backgrounds/d77void-pmmac.jpg
+	# Both pmMac variants (pmmac on spitfire, niri-pmmac on Niri) share the
+	# picker's wallpapers and the first login's wallpaper state, kept once
+	# in pmmac/skel.
+	cp -r ./pmmac/skel/Wallpaper "$INCLUDEDIR"/etc/skel/
+	mkdir -p "$INCLUDEDIR"/etc/skel/.local/state/pmmac
+	cp ./pmmac/skel/.local/state/pmmac/wallpaper.json "$INCLUDEDIR"/etc/skel/.local/state/pmmac/
 	# The dock's default pins include LibreWolf, which musl builds don't
 	# have. Saved pins take precedence over the package's defaults.
 	if [ -n "$MUSL" ]; then
@@ -674,6 +680,17 @@ build_variant() {
 			GREETD=yes
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES gnome-keyring grim ImageMagick kitty mate-polkit matugen niri-d77 niri-settings noctalia-shell pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
+		;;
+		niri-pmmac)
+			# pmMac on Niri, as the pmmac variant was before it moved to
+			# spitfire: the skel's config.kdl includes pmMac's
+			# niri-pmmac.kdl (shortcuts, autostart) and colours-pmMac.kdl
+			# (window look), both from the pmmac package.
+			COMMON=yes
+			GREETD=yes
+			PMMAC=yes
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet niri-d77 niri-settings ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
+			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		pmmac)
 			# spitfire with pmMac: pmMac picks its spitfire backend from
