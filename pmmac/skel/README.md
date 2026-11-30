@@ -44,7 +44,12 @@ alt + tab -> next window
 
 super + f -> one window at a time (monocle)
 
-super + w -> cycle layouts (tile, fibonacci, monocle, paper, floating)
+super + w or super + shift + space -> cycle layouts (tile, fibonacci, monocle,
+paper, floating)
+
+super + ctrl + t / super + ctrl + f -> tile / fibonacci layout
+
+super + shift + t -> floating layout
 
 super + ctrl + p -> paper (scrolling) layout; super + r -> column width there
 
@@ -76,8 +81,8 @@ the app.
 ## spitfire and pmMac tweaks
 
 Key bindings, autostart, layouts and window rules live in
-~/.config/spitfire/config.lua. The keyboard layout follows the system's, as
-set by the installer. pmMac's own shortcuts come from
+~/.config/spitfire/config.lua. The keyboard is US; change
+`spitfire.keyboard` there for another layout. pmMac's own shortcuts come from
 /usr/share/quickshell/pmmac/spitfire-pmmac.lua and its window look (rounded
 corners, shadows, blur) from /usr/share/quickshell/pmmac/colours-pmMac.lua,
 both loaded at the end of config.lua; settings written after them win.

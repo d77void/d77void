@@ -4,22 +4,10 @@
 -- pmMac's own shortcuts and its window look come from the two files
 -- loaded at the end; put your own changes after them to override.
 
--- Keyboard layout: the system's, as set by the installer (or localectl)
--- in /etc/X11/xorg.conf.d/00-keyboard.conf; xkbcommon's default ("us")
--- when that file doesn't exist. Set the fields here to choose another.
-local xkb = { layout = "", variant = "", model = "", options = "" }
-local file = io.open("/etc/X11/xorg.conf.d/00-keyboard.conf")
-if file then
-  for line in file:lines() do
-    local key, value = line:match('Option%s+"Xkb(%a+)"%s+"([^"]*)"')
-    if key then
-      xkb[key:lower()] = value
-    end
-  end
-  file:close()
-end
-spitfire.keyboard = { layout = xkb.layout, variant = xkb.variant, model = xkb.model,
-  options = xkb.options, repeat_delay = 600, repeat_rate = 25 }
+-- Keyboard: US. Change layout (e.g. "pt"), variant, model or options
+-- here for another one; Mod+Shift+R applies it right away.
+spitfire.keyboard = { layout = "us", variant = "", model = "", options = "",
+  repeat_delay = 600, repeat_rate = 25 }
 spitfire.focus_follows_mouse = false
 
 -- What the Niri config's environment {} set: Qt apps follow the GTK theme
@@ -75,9 +63,13 @@ spitfire.bind("Mod4+Shift", "h", function() spitfire.window.swap_prev() end)
 spitfire.bind("Alt", "Tab", function() spitfire.window.focus_next() end)
 spitfire.bind("Alt+Shift", "Tab", function() spitfire.window.focus_prev() end)
 
--- Layouts: tile (master and stack), monocle, fibonacci, floating.
+-- Layouts: paper (scrolling, the default), tile (master and stack),
+-- fibonacci, monocle, floating.
 spitfire.bind("Mod4", "f", function() spitfire.layout.set("monocle") end, "Monocle layout")
 spitfire.bind("Mod4", "w", function() spitfire.layout.cycle() end, "Next layout")
+spitfire.bind("Mod4+Ctrl", "t", function() spitfire.layout.set("tile") end, "Tile layout")
+spitfire.bind("Mod4+Ctrl", "f", function() spitfire.layout.set("fibonacci") end, "Fibonacci layout")
+spitfire.bind("Mod4+Shift", "space", function() spitfire.layout.cycle() end)
 spitfire.bind("Mod4+Shift", "t", function() spitfire.layout.set("floating") end, "Floating layout")
 spitfire.bind("Mod4+Ctrl", "p", function() spitfire.layout.set("scroller") end, "Scrolling (paper) layout")
 spitfire.bind("Mod4", "r", function() spitfire.window.cycle_width() end, "Column width (paper layout)")
