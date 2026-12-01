@@ -65,7 +65,7 @@ spitfire.bind("Alt+Shift", "Tab", function() spitfire.window.focus_prev() end)
 
 -- Layouts: paper (scrolling, the default), tile (master and stack),
 -- fibonacci, monocle, floating.
-spitfire.bind("Mod4", "f", function() spitfire.layout.set("monocle") end, "Monocle layout")
+spitfire.bind("Mod4", "f", function() spitfire.window.maximize_column() end, "Maximize column (paper layout)")
 spitfire.bind("Mod4", "w", function() spitfire.layout.cycle() end, "Next layout")
 spitfire.bind("Mod4+Ctrl", "t", function() spitfire.layout.set("tile") end, "Tile layout")
 spitfire.bind("Mod4+Ctrl", "f", function() spitfire.layout.set("fibonacci") end, "Fibonacci layout")

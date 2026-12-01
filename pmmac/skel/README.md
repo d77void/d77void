@@ -43,7 +43,8 @@ super + shift + left/right (or h/l) -> move the window back/forward
 
 alt + tab -> next window
 
-super + f -> one window at a time (monocle)
+super + f -> toggle the column between full width and its own width (paper
+layout, as Niri)
 
 super + w or super + shift + space -> cycle layouts (tile, fibonacci, monocle,
 paper, floating)
