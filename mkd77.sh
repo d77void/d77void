@@ -498,6 +498,10 @@ build_variant() {
 	PKGS="dialog cryptsetup lvm2 mdadm void-docs-browse xtools-minimal xmirror chrony tmux gvfs $A11Y_PKGS $GRUB_PKGS"
 	FONTS="font-misc-misc terminus-font dejavu-fonts-ttf"
 	WAYLAND_PKGS="$GFX_WL_PKGS $FONTS orca"
+	# Luciole (noctalia-dev's file manager) replaces pcmanfm in the noctalia
+	# variants. ffmpeg6 (ffprobe), ffmpegthumbnailer and poppler-utils give it
+	# video/PDF previews and metadata; 7zip opens encrypted 7z archives.
+	LUCIOLE_PKGS="luciole ffmpeg6 ffmpegthumbnailer poppler-utils 7zip"
 	XORG_PKGS="$GFX_PKGS $FONTS xorg-minimal xorg-input-drivers setxkbmap xauth orca"
 	SERVICES="sshd chronyd"
 
@@ -596,7 +600,7 @@ build_variant() {
 		hypr-noctalia)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES gpu-screen-recorder hyprland hyprland-guiutils hyprpaper intel-media-driver kitty libinput-hypr libva-intel-driver hyprpolkitagent matugen noctalia-shell pavucontrol qt5-wayland qt6-wayland xwayland-satellite wayland-devel wayland-protocols wlsunset xdg-desktop-portal-hyprland xorg-server-xwayland"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $LUCIOLE_PKGS $CALAMARES gpu-screen-recorder hyprland hyprland-guiutils hyprpaper intel-media-driver kitty libinput-hypr libva-intel-driver hyprpolkitagent matugen noctalia-shell pavucontrol qt5-wayland qt6-wayland xwayland-satellite wayland-devel wayland-protocols wlsunset xdg-desktop-portal-hyprland xorg-server-xwayland"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		i3wm)
@@ -657,7 +661,7 @@ build_variant() {
 		mango-noctalia)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES ImageMagick kitty mango mate-polkit matugen noctalia-shell qt5-wayland qt6-wayland wayland-devel wayland-protocols xdg-desktop-portal-wlr"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $LUCIOLE_PKGS $CALAMARES ImageMagick kitty mango mate-polkit matugen noctalia-shell qt5-wayland qt6-wayland wayland-devel wayland-protocols xdg-desktop-portal-wlr"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		niri)
@@ -678,7 +682,7 @@ build_variant() {
 		niri-noctalia)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES gnome-keyring grim ImageMagick kitty mate-polkit matugen niri-d77 niri-settings noctalia-shell pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $LUCIOLE_PKGS $CALAMARES gnome-keyring grim ImageMagick kitty mate-polkit matugen niri-d77 niri-settings noctalia-shell pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		niri-pmmac)
