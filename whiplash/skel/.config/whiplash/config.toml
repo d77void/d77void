@@ -1,0 +1,212 @@
+# whiplash configuration (d77void whiplash edition)
+#
+# whiplash reloads this file every time it is saved; if it has an error, the
+# previous config stays active and the error shows up as a notification and
+# in ~/.local/state/whiplash/whiplash.log. Every option, with comments, is in
+# /usr/share/whiplash/config.toml. Kantele also edits it from a GUI.
+#
+# Two login entries share this file: "Whiplash" (Wayland, with Utumno) and
+# "Whiplash · X11" (Xorg, with ATG). The top level is the Wayland session;
+# the [x11] tables at the end change only what differs on Xorg.
+#
+# Anything left out keeps its built-in default. The [keybinds] table, when
+# present, replaces the whole default set, so every active binding is listed
+# here.
+
+terminal = "alacritty"
+
+# Modifier that "Mod" stands for in [keybinds]: Alt, Super, Ctrl or Shift.
+# Mod + left drag moves a window, Mod + right drag resizes it.
+mod = "Alt"
+
+gaps = 4
+focus_follows_mouse = true
+
+# Layouts in the order Mod+space cycles through: tall, wide, full.
+layouts = ["tall", "wide", "full"]
+
+# Number of workspaces (1-9). Changing it needs a restart.
+workspaces = 9
+
+border = { width = 2, focused = "#aa96da", normal = "#3b3b4f" }
+
+# Started once at login (not on reload). The shell is whichever Kantele has
+# chosen for this session (~/.config/kantele/shell-whiplash: Utumno), and
+# amorphis-idle locks the screen after 5 minutes (~/.config/amorphis/idle.toml).
+autostart = [
+  "awww-daemon",
+  "/usr/share/quickshell/utumno/wallpaper/set-wallpaper.sh",
+  "dunst",
+  "pipewire",
+  "pipewire-pulse",
+  "udiskie -a",
+  "brightnessctl set 50%",
+  "/usr/libexec/polkit-mate-authentication-agent-1",
+  "amorphis-idle",
+  "kantele-shell start",
+]
+
+# Per-output scale and position, by connector name (see wlr-randr or the
+# log). Outputs without an entry use scale 1, placed left to right.
+# [outputs."eDP-1"]
+# scale = 1.25
+# position = [0, 0]
+#
+# [outputs."HDMI-A-1"]
+# position = [1920, 0]
+
+[keyboard]
+layout = "us"         # e.g. "pt", or "us,pt" with a grp: option below
+variant = ""
+options = ""          # e.g. "caps:escape" or "grp:alt_shift_toggle"
+repeat_rate = 25      # repeats per second
+repeat_delay = 600    # ms before the first repeat
+
+# Touchpads only; mice keep the libinput defaults.
+[touchpad]
+tap = true                    # tap to click: 1/2/3 fingers = left/right/middle
+tap_and_drag = true           # tap, then touch again and move to drag
+drag_lock = true              # a drag survives lifting the finger briefly
+natural_scroll = false
+disable_while_typing = true
+speed = 0.0                   # -1 (slow) .. 1 (fast)
+accel_profile = "default"     # default, adaptive or flat
+click_method = "default"      # default, button-areas or clickfinger
+
+# Scratchpad: a drop-down terminal shown and hidden with Mod+s. The first
+# press opens it; after that the key hides it and brings it back, centred on
+# the screen you are on. width and height are fractions of the screen.
+[scratchpads."term"]
+command = "alacritty --class scratch-term"
+app_id = "scratch-term"
+width = 0.6
+height = 0.6
+
+# Window rules, by Wayland app_id or X11 window class (the log lists every
+# new window's app_id).
+#   workspace = n    open on workspace n; focus stays where it is
+#   float = true     float it; false tiles it even if it is a dialog
+[rules.d77run]
+float = true
+
+# Touchpad swipes: "<fingers>-<direction>" = "<action>" (3-5 fingers;
+# left, right, up, down). Swipes with these finger counts are whiplash's;
+# the rest, and pinch zoom, go to the app under the pointer.
+[gestures]
+"3-left" = "workspace-prev"
+"3-right" = "workspace-next"
+
+# Actions: spawn <command>, close, quit, reload, focus-down, focus-up,
+# swap-down, swap-up, swap-master, workspace <n>, move-to-workspace <n>,
+# workspace-previous, layout <name>, next-layout, master-ratio <+/-step>,
+# toggle-float, fullscreen, focus-screen next|prev, move-to-screen next|prev,
+# toggle-scratchpad <name>, workspace-next, workspace-prev.
+#
+# Keys: a single character ("j", "1", ",") or an xkb key name ("Return",
+# "space", "Tab", "Print", "XF86AudioMute", ...). Modifiers: Mod, Alt, Super,
+# Ctrl, Shift.
+[keybinds]
+# Launchers
+"Mod+Shift+Return" = "spawn alacritty"
+"Mod+p" = "spawn wmenu-run"
+"Mod+s" = "toggle-scratchpad term"
+
+# D77 shell (Super): the same keys drive Utumno here and ATG on X11
+"Super+space" = "spawn qsd77 -c utumno launcher"
+"Super+p" = "spawn kantele-shell launcher"
+"Super+a" = "spawn kantele-shell ai"
+"Super+n" = "spawn kantele-shell dashboard"
+"Super+t" = "spawn kantele-shell lock"
+"Super+z" = "spawn kantele-shell lock"
+"Super+x" = "spawn kantele-shell session"
+"Super+y" = "spawn kantele-shell wallpaper"
+"Super+Shift+z" = "spawn kantele-shell restore"
+"Super+r" = "spawn d77run"
+
+# Media keys, through Utumno's on-screen display, and screenshot
+"XF86AudioRaiseVolume" = "spawn qsd77 -c utumno ipc call osd volumeUp"
+"XF86AudioLowerVolume" = "spawn qsd77 -c utumno ipc call osd volumeDown"
+"XF86AudioMute" = "spawn qsd77 -c utumno ipc call osd volumeMuteToggle"
+"XF86MonBrightnessUp" = "spawn qsd77 -c utumno ipc call osd brightnessUp"
+"XF86MonBrightnessDown" = "spawn qsd77 -c utumno ipc call osd brightnessDown"
+"Print" = "spawn grim ~/screenshot-$(date +%Y%m%d-%H%M%S).png"
+
+# Window navigation
+"Mod+j" = "focus-down"
+"Mod+k" = "focus-up"
+"Mod+Tab" = "workspace-previous"
+"Mod+Return" = "swap-master"
+"Mod+Shift+j" = "swap-down"
+"Mod+Shift+k" = "swap-up"
+
+# Resize
+"Mod+h" = "master-ratio -0.05"
+"Mod+l" = "master-ratio +0.05"
+
+# Layouts and window state
+"Mod+t" = "layout tall"
+"Mod+w" = "layout wide"
+"Mod+m" = "layout full"
+"Mod+space" = "next-layout"
+"Mod+Shift+space" = "toggle-float"
+"Mod+e" = "fullscreen"
+
+# Screens
+"Mod+comma" = "focus-screen prev"
+"Mod+period" = "focus-screen next"
+"Mod+Shift+comma" = "move-to-screen prev"
+"Mod+Shift+period" = "move-to-screen next"
+
+# Session
+"Mod+Shift+c" = "close"
+"Mod+Shift+q" = "quit"
+"Mod+Shift+r" = "reload"
+
+# Workspaces
+"Mod+1" = "workspace 1"
+"Mod+2" = "workspace 2"
+"Mod+3" = "workspace 3"
+"Mod+4" = "workspace 4"
+"Mod+5" = "workspace 5"
+"Mod+6" = "workspace 6"
+"Mod+7" = "workspace 7"
+"Mod+8" = "workspace 8"
+"Mod+9" = "workspace 9"
+"Mod+Shift+1" = "move-to-workspace 1"
+"Mod+Shift+2" = "move-to-workspace 2"
+"Mod+Shift+3" = "move-to-workspace 3"
+"Mod+Shift+4" = "move-to-workspace 4"
+"Mod+Shift+5" = "move-to-workspace 5"
+"Mod+Shift+6" = "move-to-workspace 6"
+"Mod+Shift+7" = "move-to-workspace 7"
+"Mod+Shift+8" = "move-to-workspace 8"
+"Mod+Shift+9" = "move-to-workspace 9"
+
+# Xorg session profile. The shell is the one Kantele has chosen for it
+# (~/.config/kantele/shell-whiplash-x11: ATG), which sets its own wallpaper;
+# amorphis-idle locks with Amorphis here.
+[x11]
+autostart = [
+  "dunst",
+  "pipewire",
+  "pipewire-pulse",
+  "udiskie -a",
+  "brightnessctl set 50%",
+  "/usr/libexec/polkit-mate-authentication-agent-1",
+  "amorphis-idle",
+  "kantele-shell start",
+]
+
+# The common bindings with these X11-specific commands. An entry set to
+# false is disabled on this backend.
+[x11.keybinds]
+"Mod+p" = "spawn dmenu_run"
+"Super+space" = "spawn kantele-shell launcher"
+"Super+a" = false
+"Super+Shift+z" = false
+"XF86AudioRaiseVolume" = "spawn qsd77 -c atg ipc call osd volumeUp"
+"XF86AudioLowerVolume" = "spawn qsd77 -c atg ipc call osd volumeDown"
+"XF86AudioMute" = "spawn qsd77 -c atg ipc call osd volumeMuteToggle"
+"XF86MonBrightnessUp" = "spawn qsd77 -c atg ipc call osd brightnessUp"
+"XF86MonBrightnessDown" = "spawn qsd77 -c atg ipc call osd brightnessDown"
+"Print" = 'spawn scrot "$HOME/screenshot-$(date +%Y%m%d-%H%M%S).png"'

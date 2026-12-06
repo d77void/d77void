@@ -26,7 +26,7 @@ usage() {
 	 -b <variant>  One of base, awesome, bspwm, cosmic, dwm, fluxbox, gnome,
 	               herbstluftwm, hyprland, i3wm, jwm, labwc, leftwm, mango, niri,
 	               openbox, plasma, pwm, qtile, river, scroll, somewm,
-	               spitfire, sway, wasp, wayfire, wmd77 or xfce.
+	               spitfire, sway, wasp, wayfire, whiplash, wmd77 or xfce.
 	               May be specified multiple times to build multiple variants.
 	 -d <date>     Override the datestamp on the generated image (YYYYMMDD format)
 	 -t <arch-date-variant>
@@ -420,6 +420,14 @@ include_way() {
 	cp -r ./common/waybar "$INCLUDEDIR"/etc/skel/.config/
 }
 
+include_whiplash() {
+	# The X11 session's touchpad settings and swipes need libinput driving
+	# the touchpad, but xorg-input-drivers also brings xf86-input-synaptics,
+	# whose 70-synaptics.conf would take it over.
+	install -Dm644 ./whiplash/90-libinput-touchpad.conf \
+		"$INCLUDEDIR"/etc/X11/xorg.conf.d/90-libinput-touchpad.conf
+}
+
 include_wmd77() {
 	# the ATG bar (Quickshell) in place of wmd77's built-in bar
 	mkdir -p "$INCLUDEDIR"/etc/skel/.config/wmd77
@@ -495,6 +503,7 @@ build_variant() {
 			FUZZEL=
 			RIVER=
 			ROFI=
+			WHIPLASH=
 			WMD77=
 			;;
 		aarch64*)
@@ -831,6 +840,22 @@ build_variant() {
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_WAYFIRE $CALAMARES cliphist grim ImageMagick mate-polkit pavucontrol qt5-wayland qt6-wayland swaybg swayidle swayimg swaylock wayfire wayfire-plugins-extra wcm wf-shell wlr-randr wlogout xdg-desktop-portal-wlr"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
+		whiplash)
+			# whiplash with both of its login entries: Wayland with Utumno
+			# and X11 with ATG (the Utumno greeter starts the X11 one through
+			# startx). Each session's autostart runs `kantele-shell start`,
+			# which starts the shell chosen in the skel's ~/.config/kantele,
+			# and amorphis-idle, which locks through Utumno on Wayland and
+			# with Amorphis on X11. whiplash owns XWayland itself, and its
+			# portals.conf files route Secret to gnome-keyring and, on
+			# Wayland, ScreenCast/Screenshot to wlr. wmenu and dmenu are the
+			# Mod+p menus on Wayland and X11; grim and scrot the screenshots.
+			COMMON=yes
+			GREETD=yes
+			WHIPLASH=yes
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty amorphis atg awww dmenu dunst font-inter gnome-keyring grim kantele mate-polkit noto-fonts-emoji ollama pavucontrol qsd77 quickshell qt5-wayland qt6-shadertools qt6-wayland scrot upower utumno wayland-devel wayland-protocols whiplash wireless_tools wmenu xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xinput xorg-server-xwayland"
+			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
+		;;
 		wmd77)
 			TEXT_EDITOR=fresh.desktop
 			COMMON=yes
@@ -885,6 +910,7 @@ EOF
 	[ "$RIVER" = yes ]   && include_river
 	[ "$ROFI" = yes ]    && include_rofi
 	[ "$WAY" = yes ]     && include_way
+	[ "$WHIPLASH" = yes ] && include_whiplash
 	[ "$WMD77" = yes ]   && include_wmd77
 	[ "$XFCE" = yes ]    && include_xfce
 	[ "$X11" = yes ]     && include_x11
