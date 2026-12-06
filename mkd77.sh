@@ -167,10 +167,31 @@ include_box() {
 
 include_greetd() {
 	PKGS="$PKGS dwl greetd quickshell"
-	mkdir -p "$INCLUDEDIR"/etc/greetd/quickshell-d77/greeter
-	cp -r ./common/quickshell-d77/greeter/. "$INCLUDEDIR"/etc/greetd/quickshell-d77/greeter/
-	cp ./common/quickshell-d77/greeter/assets/greet-dwl.sh "$INCLUDEDIR"/etc/greetd/
-	cp ./common/quickshell-d77/greeter/config.toml "$INCLUDEDIR"/etc/greetd/
+	mkdir -p "$INCLUDEDIR"/etc/greetd
+	if [ "$GREETER" = pmmac ]; then
+		# pmMac's own login screen, from the pmmac package: `pmmac greeter`
+		# hosts it in a throwaway dwl, so nothing else is copied.
+		cat <<- EOF > "$INCLUDEDIR"/etc/greetd/config.toml
+		[terminal]
+		vt = 7
+
+		[default_session]
+		command = "pmmac greeter"
+		user = "_greeter"
+		EOF
+	else
+		# Utumno's login screen, from the utumno package; its greet-dwl.sh
+		# hosts it in a throwaway dwl.
+		PKGS="$PKGS utumno"
+		cat <<- EOF > "$INCLUDEDIR"/etc/greetd/config.toml
+		[terminal]
+		vt = 7
+
+		[default_session]
+		command = "env GREETER_PATH=/usr/share/quickshell/utumno/greeter /usr/share/quickshell/utumno/greeter/assets/greet-dwl.sh"
+		user = "_greeter"
+		EOF
+	fi
 	SERVICES="$SERVICES greetd"
 }
 
@@ -457,6 +478,7 @@ build_variant() {
 			fi
 			COMMON=
 			GREETD=
+			GREETER=
 			SDDM=
 			GNOME=
 			PLASMA=
@@ -692,6 +714,7 @@ build_variant() {
 			# (window look), both from the pmmac package.
 			COMMON=yes
 			GREETD=yes
+			GREETER=pmmac
 			PMMAC=yes
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick mate-polkit network-manager-applet niri-d77 niri-settings ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
@@ -706,6 +729,7 @@ build_variant() {
 			# xwayland-satellite when it's installed, as Niri did.
 			COMMON=yes
 			GREETD=yes
+			GREETER=pmmac
 			PMMAC=yes
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ brave-bin / $PLASMA_BROWSER } $CALAMARES alacritty gnome-keyring grim ImageMagick kantele mate-polkit network-manager-applet ollama pavucontrol pmmac quickshell qt5-wayland qt6-multimedia qt6-wayland slurp spitfire swayidle swayimg wayland-devel wayland-protocols wlsunset xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
