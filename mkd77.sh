@@ -180,15 +180,15 @@ include_greetd() {
 		user = "_greeter"
 		EOF
 	else
-		# Utumno's login screen, from the utumno package; its greet-dwl.sh
-		# hosts it in a throwaway dwl.
+		# Utumno's login screen, from the utumno package (0.5.1 or newer):
+		# `utumno greeter` hosts it in a throwaway dwl.
 		PKGS="$PKGS utumno"
 		cat <<- EOF > "$INCLUDEDIR"/etc/greetd/config.toml
 		[terminal]
 		vt = 7
 
 		[default_session]
-		command = "env GREETER_PATH=/usr/share/quickshell/utumno/greeter /usr/share/quickshell/utumno/greeter/assets/greet-dwl.sh"
+		command = "utumno greeter"
 		user = "_greeter"
 		EOF
 	fi
