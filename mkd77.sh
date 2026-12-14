@@ -625,7 +625,9 @@ build_variant() {
 		hypr-dms)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms hyprland hyprland-guiutils hyprpaper kitty libinput-hypr matugen pavucontrol qt5-wayland qt6-multimedia qt6-wayland upower xwayland-satellite wayland-devel wayland-protocols wlsunset xdg-desktop-portal-hyprland xorg-server-xwayland"
+			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms hyprland hyprland-guiutils hyprpaper kitty libinput-hypr matugen pavucontrol qt5-wayland qt6-multimedia qt6-wayland upower xwayland-satellite wayland-devel wayland-protocols wlsunset xdg-desktop-portal-hyprland xorg-server-xwayland"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
 		;;
 		hypr-noctalia)
@@ -686,7 +688,9 @@ build_variant() {
 		mango-dms)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms ImageMagick kitty mango matugen qt5-wayland qt6-wayland wayland-devel wayland-protocols xdg-desktop-portal-wlr"
+			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms ImageMagick kitty mango matugen qt5-wayland qt6-wayland wayland-devel wayland-protocols xdg-desktop-portal-wlr"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
 		;;
 		mango-noctalia)
@@ -707,7 +711,9 @@ build_variant() {
 		niri-dms)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms gnome-keyring grim ImageMagick kitty matugen niri-d77 niri-settings pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
+			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms gnome-keyring grim ImageMagick kitty matugen niri-d77 niri-settings pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
 		;;
 		niri-noctalia)
