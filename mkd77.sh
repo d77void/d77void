@@ -626,6 +626,7 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			TEXT_EDITOR=dev.duxlabs.edit.desktop
 			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms hyprland hyprland-guiutils hyprpaper kitty libinput-hypr matugen pavucontrol qt5-wayland qt6-multimedia qt6-wayland upower xwayland-satellite wayland-devel wayland-protocols wlsunset xdg-desktop-portal-hyprland xorg-server-xwayland"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
@@ -689,6 +690,7 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			TEXT_EDITOR=dev.duxlabs.edit.desktop
 			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms ImageMagick kitty mango matugen qt5-wayland qt6-wayland wayland-devel wayland-protocols xdg-desktop-portal-wlr"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
@@ -712,6 +714,7 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			# dux-files and dux-edit stand in for pcmanfm and mousepad
+			TEXT_EDITOR=dev.duxlabs.edit.desktop
 			DMS_CORE=${D77_CORE/ pcmanfm / }; DMS_CORE=${DMS_CORE/ mousepad / }
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms gnome-keyring grim ImageMagick kitty matugen niri-d77 niri-settings pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
