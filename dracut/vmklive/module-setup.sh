@@ -14,6 +14,7 @@ install() {
     inst /usr/bin/chroot
     inst /usr/bin/chmod
     inst /usr/bin/sed
+    inst /usr/bin/wc
 
     if [ -e /usr/bin/memdiskfind ]; then
         inst /usr/bin/memdiskfind
