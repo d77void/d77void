@@ -117,7 +117,7 @@ else
 fi
 
 INCLUDEDIR=$(mktemp -d)
-trap "cleanup" INT TERM
+trap "cleanup" EXIT INT TERM
 
 cleanup() {
 	rm -rf "$INCLUDEDIR"
@@ -202,7 +202,7 @@ include_sddm() {
 	mkdir -p "$INCLUDEDIR"/usr/share/sddm/themes
 	cp ./common/sddm.conf "$INCLUDEDIR"/etc/sddm.conf.d/
 	cp ./common/anon.face.icon "$INCLUDEDIR"/usr/share/sddm/faces/
-	cp -r ./common/slice "$INCLUDEDIR"/usr/share/sddm/themes/
+	cp -R ./common/slice "$INCLUDEDIR"/usr/share/sddm/themes/
 	SERVICES="$SERVICES sddm"
 }
 
@@ -214,8 +214,8 @@ include_plymouth() {
 	cp ./common/10-plymouth.conf "$INCLUDEDIR"/etc/dracut.conf.d/
 	cp ./common/99-plymouth-dracut "$INCLUDEDIR"/etc/kernel.d/post-install/
 	cp ./common/plymouthd.conf "$INCLUDEDIR"/etc/plymouth/
-	cp -r ./common/d77 "$INCLUDEDIR"/usr/share/plymouth/themes/
-	cp -r ./common/d77-spinner "$INCLUDEDIR"/usr/share/plymouth/themes/
+	cp -R ./common/d77 "$INCLUDEDIR"/usr/share/plymouth/themes/
+	cp -R ./common/d77-spinner "$INCLUDEDIR"/usr/share/plymouth/themes/
 }
 
 # System identity for every variant, including base, which skips
@@ -246,12 +246,12 @@ _include_base() {
 	mkdir -p "$INCLUDEDIR"/usr/share/polkit-1/rules.d
 	mkdir -p "$INCLUDEDIR"/usr/share/void-artwork
 	mkdir -p "$INCLUDEDIR"/etc/udev/rules.d
-	cp -r ./common/d77-grub-theme "$INCLUDEDIR"/boot/grub/themes/
+	cp -R ./common/d77-grub-theme "$INCLUDEDIR"/boot/grub/themes/
 	if [ -z "$NC" ]; then
-		cp -r ./common/calamares "$INCLUDEDIR"/etc/
+		cp -R ./common/calamares "$INCLUDEDIR"/etc/
 	fi
-	cp -r ./common/.bash_it "$INCLUDEDIR"/etc/skel/
-	cp -r "$variant"/skel "$INCLUDEDIR"/etc/
+	cp -R ./common/.bash_it "$INCLUDEDIR"/etc/skel/
+	cp -R "$variant"/skel "$INCLUDEDIR"/etc/
 	cp ./common/grub "$INCLUDEDIR"/etc/default/
 	mkdir -p "$INCLUDEDIR"/etc/dracut.conf.d
 	cp ./common/90-d77.conf "$INCLUDEDIR"/etc/dracut.conf.d/
@@ -268,11 +268,11 @@ _include_base() {
 	cp ./common/d77-welcome.desktop "$INCLUDEDIR"/usr/share/applications/
 	cp ./common/d77void.png "$INCLUDEDIR"/usr/share/pixmaps/
 	cp ./common/splash.png "$INCLUDEDIR"/usr/share/void-artwork/
-	cp -r ./common/gtksourceview-4 "$INCLUDEDIR"/etc/skel/.local/share/
-	cp -r ./common/config/* "$INCLUDEDIR"/etc/skel/.config/
-	cp -r ./common/themes "$INCLUDEDIR"/etc/skel/.local/share/
-	cp -r ./common/.icons "$INCLUDEDIR"/etc/skel/
-	cp -r ./common/"$ARCH_PATH"/lib-d77-welcome "$INCLUDEDIR"/usr/lib/
+	cp -R ./common/gtksourceview-4 "$INCLUDEDIR"/etc/skel/.local/share/
+	cp -R ./common/config/* "$INCLUDEDIR"/etc/skel/.config/
+	cp -R ./common/themes "$INCLUDEDIR"/etc/skel/.local/share/
+	cp -R ./common/.icons "$INCLUDEDIR"/etc/skel/
+	cp -R ./common/"$ARCH_PATH"/lib-d77-welcome "$INCLUDEDIR"/usr/lib/
 
 	# acpi-gpe-guard: guards against a runaway ACPI GPE (firmware
 	# interrupt-storm bug seen on some laptops — masks whichever GPE is
@@ -298,8 +298,8 @@ _include_base() {
 
 include_common() {
 	_include_base
-	cp -r ./common/Wallpaper "$INCLUDEDIR"/etc/skel/
-	cp -r ./common/Wallpaper "$INCLUDEDIR"/usr/share/
+	cp -R ./common/Wallpaper "$INCLUDEDIR"/etc/skel/
+	cp -R ./common/Wallpaper "$INCLUDEDIR"/usr/share/
 }
 
 include_dmenu() {
@@ -312,16 +312,16 @@ include_fuzzel() {
 	PKGS="$PKGS fuzzel"
 	mkdir -p "$INCLUDEDIR"/etc/skel/.config
 	mkdir -p "$INCLUDEDIR"/usr/bin
-	cp -r ./common/fuzzel_c/fuzzel "$INCLUDEDIR"/etc/skel/.config
+	cp -R ./common/fuzzel_c/fuzzel "$INCLUDEDIR"/etc/skel/.config
 	cp ./common/fuzzel_c/fuzzel-power-menu "$INCLUDEDIR"/usr/bin/
 }
 
 include_gnome() {
 	_include_base
 	mkdir -p "$INCLUDEDIR"/usr/share/backgrounds
-	cp -r ./common/gnome-shell "$INCLUDEDIR"/etc/skel/.local/share/
-	cp -r ./common/dconf "$INCLUDEDIR"/etc/
-	cp -r ./common/Wallpaper "$INCLUDEDIR"/usr/share/backgrounds/
+	cp -R ./common/gnome-shell "$INCLUDEDIR"/etc/skel/.local/share/
+	cp -R ./common/dconf "$INCLUDEDIR"/etc/
+	cp -R ./common/Wallpaper "$INCLUDEDIR"/usr/share/backgrounds/
 }
 
 include_lxqt() {
@@ -351,7 +351,7 @@ include_pmmac() {
 	# Both pmMac variants (pmmac on spitfire, niri-pmmac on Niri) share the
 	# picker's wallpapers and the first login's wallpaper state, kept once
 	# in pmmac/skel.
-	cp -r ./pmmac/skel/Wallpaper "$INCLUDEDIR"/etc/skel/
+	cp -R ./pmmac/skel/Wallpaper "$INCLUDEDIR"/etc/skel/
 	mkdir -p "$INCLUDEDIR"/etc/skel/.local/state/pmmac
 	cp ./pmmac/skel/.local/state/pmmac/wallpaper.json "$INCLUDEDIR"/etc/skel/.local/state/pmmac/
 	# The dock's default pins include LibreWolf, which musl builds don't
@@ -367,9 +367,9 @@ include_plasma() {
 	_include_base
 	include_sddm
 	mkdir -p "$INCLUDEDIR"/usr/share/backgrounds
-	cp -r ./common/gnome-shell "$INCLUDEDIR"/etc/skel/.local/share/
-	cp -r ./common/dconf "$INCLUDEDIR"/etc/
-	cp -r ./common/Wallpaper "$INCLUDEDIR"/usr/share/backgrounds/
+	cp -R ./common/gnome-shell "$INCLUDEDIR"/etc/skel/.local/share/
+	cp -R ./common/dconf "$INCLUDEDIR"/etc/
+	cp -R ./common/Wallpaper "$INCLUDEDIR"/usr/share/backgrounds/
 	# _include_base copies common/config/mimeapps.list (Mousepad) on top of
 	# the Plasma skel, but Plasma ships Kate and $PLASMA_BROWSER instead.
 	local browser_desktop=librewolf.desktop
@@ -396,8 +396,8 @@ include_poly() {
 	PKGS="$PKGS polybar cbatticon network-manager-applet redshift-gtk volumeicon"
 	mkdir -p "$INCLUDEDIR"/etc/skel/.config
 	mkdir -p "$INCLUDEDIR"/etc/skel/.local/share
-	cp -r ./common/polybar "$INCLUDEDIR"/etc/skel/.config/
-	cp -r ./common/fonts "$INCLUDEDIR"/etc/skel/.local/share/
+	cp -R ./common/polybar "$INCLUDEDIR"/etc/skel/.config/
+	cp -R ./common/fonts "$INCLUDEDIR"/etc/skel/.local/share/
 }
 
 include_river() {
@@ -409,7 +409,7 @@ include_rofi() {
 	PKGS="$PKGS oranchelo-icon-theme rofi"
 	mkdir -p "$INCLUDEDIR"/etc/skel/.config
 	mkdir -p "$INCLUDEDIR"/usr/bin
-	cp -r ./common/rofi_c/rofi "$INCLUDEDIR"/etc/skel/.config
+	cp -R ./common/rofi_c/rofi "$INCLUDEDIR"/etc/skel/.config
 	cp ./common/rofi_c/rofi-power-menu "$INCLUDEDIR"/usr/bin/
 }
 
@@ -417,7 +417,7 @@ include_way() {
 	PKGS="$PKGS cliphist network-manager-applet nwg-look nwg-launchers pavucontrol SwayNotificationCenter Waybar wlsunset xorg-server-xwayland xwayland-satellite"
 	cp ./common/wswap-way "$INCLUDEDIR"/usr/bin/
 	mkdir -p "$INCLUDEDIR"/etc/skel/.config
-	cp -r ./common/waybar "$INCLUDEDIR"/etc/skel/.config/
+	cp -R ./common/waybar "$INCLUDEDIR"/etc/skel/.config/
 }
 
 include_whiplash() {
@@ -453,8 +453,8 @@ include_xfce() {
 	cp ./common/anon.face.icon "$INCLUDEDIR"/usr/share/sddm/faces/
 	cp ./common/state.conf "$INCLUDEDIR"/var/lib/sddm/
 	cp ./common/Wallpaper/background3.png "$INCLUDEDIR"/usr/share/backgrounds/xfce/
-	cp -r ./common/Wallpaper "$INCLUDEDIR"/etc/skel/
-	cp -r ./common/slice "$INCLUDEDIR"/usr/share/sddm/themes/
+	cp -R ./common/Wallpaper "$INCLUDEDIR"/etc/skel/
+	cp -R ./common/slice "$INCLUDEDIR"/usr/share/sddm/themes/
 }
 
 build_variant() {
@@ -951,6 +951,8 @@ EOF
 		setup_pipewire
 	fi
 
+	# REPO holds several "-r <repo>" options and must be split into words.
+	# shellcheck disable=SC2086
 	./mklive.sh -a "$TARGET_ARCH" -o "$IMG" -p "$PKGS" -S "$SERVICES" -I "$INCLUDEDIR" \
 		${KERNEL_PKG:+-v $KERNEL_PKG} ${REPO} "$@"
 
