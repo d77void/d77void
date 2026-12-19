@@ -229,6 +229,9 @@ _include_identity() {
 	ln -sfn ../usr/lib/d77void-os-release "$INCLUDEDIR"/etc/os-release
 	install -Dm644 ./common/xbps.d/90-d77void-os-release.conf \
 		"$INCLUDEDIR"/usr/share/xbps.d/90-d77void-os-release.conf
+	# mklive.sh applies *-trim.conf before it installs the packages.
+	install -Dm644 ./common/xbps.d/91-d77void-trim.conf \
+		"$INCLUDEDIR"/usr/share/xbps.d/91-d77void-trim.conf
 	install -Dm644 ./assets/logo.png \
 		"$INCLUDEDIR"/usr/share/icons/hicolor/512x512/apps/d77void.png
 }

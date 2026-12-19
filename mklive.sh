@@ -192,6 +192,18 @@ ignore_packages() {
 	done
 }
 
+# Include directories are copied after the packages, too late for noextract
+# rules. Put their *-trim.conf files in place first.
+copy_trim_rules() {
+    local includedir conf
+    for includedir in "${INCLUDE_DIRS[@]}"; do
+        for conf in "$includedir"/usr/share/xbps.d/*-trim.conf; do
+            [ -f "$conf" ] || continue
+            install -Dm644 "$conf" "$ROOTFS/usr/share/xbps.d/${conf##*/}"
+        done
+    done
+}
+
 enable_services() {
     SERVICE_LIST="$*"
     for service in $SERVICE_LIST; do
@@ -219,9 +231,11 @@ generate_initramfs() {
 
     copy_dracut_files "$ROOTFS"
     copy_autoinstaller_files "$ROOTFS"
+    # nouveau pulls ~100 MB of NVIDIA GSP firmware into the initramfs. Leave it
+    # (and nova) out: udev loads it from the root filesystem later in the boot.
     chroot "$ROOTFS" env -i PATH="/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin" \
         /usr/bin/dracut -N --"${INITRAMFS_COMPRESSION}" \
-        --add-drivers "ahci" --force-add "vmklive autoinstaller" --omit systemd "/boot/initrd" $KERNELVERSION
+        --add-drivers "ahci" --omit-drivers "nouveau nova_core nova_drm" --force-add "vmklive autoinstaller" --omit systemd "/boot/initrd" $KERNELVERSION
     [ $? -ne 0 ] && die "Failed to generate the initramfs"
 
     mv "$ROOTFS"/boot/initrd "$BOOT_DIR"
@@ -472,8 +486,16 @@ generate_squashfs() {
     [ $? -ge 4 ] && die "rootfs.img failed filesystem check after copy, aborting"
     mkdir -p "$IMAGEDIR/LiveOS"
 
+    # Larger blocks and the x86 filter make the xz image ~6% smaller.
+    local squashfs_args=(-comp "${SQUASHFS_COMPRESSION}" -b 1M)
+    if [ "$SQUASHFS_COMPRESSION" = xz ]; then
+        case "$TARGET_ARCH" in
+            x86_64*|i686*) squashfs_args+=(-Xbcj x86) ;;
+        esac
+    fi
+
     "$VOIDHOSTDIR"/usr/bin/mksquashfs "$BUILDDIR/tmp" "$IMAGEDIR/LiveOS/squashfs.img" \
-        -comp "${SQUASHFS_COMPRESSION}" || die "Failed to generate squashfs image"
+        "${squashfs_args[@]}" || die "Failed to generate squashfs image"
     chmod 444 "$IMAGEDIR/LiveOS/squashfs.img"
 
     # Remove rootfs and temporary dirs, we don't need them anymore.
@@ -720,6 +742,8 @@ if [ "${#IGNORE_PKGS[@]}" -gt 0 ]; then
 	print_step "Ignoring packages in the rootfs: ${IGNORE_PKGS[*]} ..."
 	ignore_packages
 fi
+
+copy_trim_rules
 
 print_step "Installing void pkgs into the rootfs: ${PACKAGE_LIST[*]} ..."
 install_packages
