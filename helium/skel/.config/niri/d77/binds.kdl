@@ -17,7 +17,7 @@ binds {
 
     // === Security ===
     Mod+Alt+L hotkey-overlay-title="Lock Screen" {
-        spawn "amorphis" "--backend" "wayland" "--effect" "blur";
+        spawn "helium-locker";
     }
     Mod+Shift+E { quit; }
 

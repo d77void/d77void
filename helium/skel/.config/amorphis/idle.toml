@@ -1,0 +1,34 @@
+# Read by amorphis-idle, started from ~/.config/niri/config.kdl. Timeouts are
+# in seconds; restart it to apply.
+
+# Dim the screen and turn the keyboard backlight off.
+[[rule]]
+timeout = 150
+command = "brightnessctl -s set 10"
+resume_command = "brightnessctl -r"
+
+[[rule]]
+timeout = 150
+command = "brightnessctl -sd rgb:kbd_backlight set 0"
+resume_command = "brightnessctl -rd rgb:kbd_backlight"
+
+# Lock with Helium's lock screen, the same as Mod+Alt+L.
+[[rule]]
+timeout = 300
+command = "helium-locker"
+
+# Then turn the screen off, and back on with any input.
+[[rule]]
+timeout = 330
+command = "niri msg action power-off-monitors"
+resume_command = "niri msg action power-on-monitors"
+
+# Suspend after 30 minutes. Off by default, so the live session never
+# suspends in the middle of an installation.
+# [[rule]]
+# timeout = 1800
+# command = "loginctl suspend"
+
+# Lock before suspending too (closing the lid, for example).
+[suspend]
+command = "helium-locker"
