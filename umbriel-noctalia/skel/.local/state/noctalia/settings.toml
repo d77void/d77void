@@ -1,0 +1,50 @@
+[bar.default]
+end = [ "media", "tray", "notifications", "network", "brightness", "battery", "control-center", "session" ]
+margin_ends = 10
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 300
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 330
+
+[location]
+auto_locate = true
+
+[nightlight]
+enabled = true
+
+[shell]
+polkit_agent = true
+
+[shell.launcher]
+session_search = true
+
+[shell.panel]
+floating_offset = 6
+session_placement = "floating"
+session_position = "center"
+wallpaper_placement = "floating"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+builtin_ids = [ "kitty", "luciole", "umbriel" ]
+
+[wallpaper]
+directory = "~/Wallpaper"
+
+    [wallpaper.default]
+    path = "~/Wallpaper/noctalia.png"
+
+    [wallpaper.last]
+    path = "~/Wallpaper/noctalia.png"

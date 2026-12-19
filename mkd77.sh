@@ -824,6 +824,14 @@ build_variant() {
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES cliphist grim ImageMagick kitty mate-polkit nwg-look nwg-launchers pavucontrol qt5-wayland qt6-wayland swayfx swaybg swayidle swayimg swaylock SwayNotificationCenter wlsunset wmenu xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
+		umbriel-noctalia)
+			# Noctalia also covers the polkit agent, idle/lock and night
+			# light; umbriel pulls in its portal and Xwayland.
+			COMMON=yes
+			GREETD=yes
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $LUCIOLE_PKGS $CALAMARES ImageMagick kitty noctalia-shell pavucontrol qt5-wayland qt6-wayland umbriel xdg-desktop-portal-gtk"
+			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
+		;;
 		wasp)
 			COMMON=yes
 			GREETD=yes

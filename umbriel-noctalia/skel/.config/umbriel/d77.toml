@@ -1,0 +1,25 @@
+# d77void additions to Umbriel's packaged configuration (config.toml).
+# Check edits with `umbriel config validate`.
+
+[general]
+# Noctalia brings the bar, launcher, notifications, lock screen, idle actions,
+# night light and polkit agent.
+autostart = [
+  "noctalia",
+  "pipewire",
+  "udiskie -at",
+  "~/.auto.sh",
+]
+# The list of shortcuts opens with Mod+Shift+Slash instead of at every login.
+show_cheatsheet = false
+
+# The shortcuts Umbriel's own configuration has no default for.
+[keybinds]
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
