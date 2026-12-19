@@ -4,8 +4,8 @@ Thank you for trying d77void wasp edition.
 
 This ISO uses wasp — a dwl fork (dwm for Wayland) with a live-reloadable
 Lua config (no recompile needed, just `mod+shift+r`) — together with
-Quickshell (Utumno, my quickshell approach for wasp), driven through the
-same qsd77 CLI as the qsd77 edition.
+Frost, my Wayland shell written in Rust (bar, launcher, dashboard,
+wallpaper picker, OSD and lock screen).
 
 To install use Calamares from the menu.
 
@@ -39,6 +39,10 @@ super + space -> launcher
 
 super + r -> d77run
 
+super + a -> dashboard
+
+super + v -> clipboard history
+
 super + t -> lock screen
 
 super + x -> session menu
@@ -51,9 +55,9 @@ alt + shift + q -> quit wasp
 
 ## Idle
 
-After 5 minutes without input the screen locks (Utumno's lock screen, as
-super + t), after 5.5 it turns off, and it always locks before suspending
-(swayidle and wlopm, started from wasp.autostart in config.lua).
+After 5 minutes without input the screen locks (Frost's lock screen, as
+super + t), after 5.5 it turns off, and it always locks before suspending.
+amorphis-idle does this; change it in ~/.config/amorphis/idle.toml.
 
 ## wasp tweaks
 

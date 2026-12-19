@@ -139,21 +139,21 @@ wasp.modkey = "alt"
 -- daemons etc., same as upstream dwl.
 wasp.autostart = {
 { "awww-daemon" },
-{ "/usr/share/quickshell/utumno/wallpaper/./set-wallpaper.sh" },
 { "dunst" },
 { "udiskie", "-a" },
 { "pipewire" },
-{ "sh", "-c", "qsd77 run -c utumno" },
--- Idle: lock with Utumno's lock screen (the same as super+t) after 5
--- minutes, screen off after 5.5 and back on with any input, and lock
--- before suspending. "locker" only locks (never unlocks), so running it
--- again while locked is harmless. wasp provides ext-idle-notify (for
--- swayidle), idle-inhibit (a full-screen video keeps it awake) and
+-- Frost: bar, launcher, dashboard, OSD, wallpaper picker and lock screen.
+-- awww-daemon above brings back the last wallpaper by itself.
+{ "frost", "run" },
+-- Clipboard history for Frost's clipboard panel (super+v).
+{ "wl-paste", "--type", "text", "--watch", "cliphist", "store" },
+{ "wl-paste", "--type", "image", "--watch", "cliphist", "store" },
+-- Idle: amorphis-idle locks with Frost's lock screen (the same as super+t)
+-- after 5 minutes and turns the screen off after 5.5; the rules are in
+-- ~/.config/amorphis/idle.toml. wasp provides ext-idle-notify (for
+-- amorphis-idle), idle-inhibit (a full-screen video keeps it awake) and
 -- wlr-output-power-management (for wlopm).
-{ "swayidle", "-w",
-  "timeout", "300", "qsd77 -c utumno locker",
-  "timeout", "330", "wlopm --off '*'", "resume", "wlopm --on '*'",
-  "before-sleep", "qsd77 -c utumno locker" },
+{ "amorphis-idle" },
 { "/usr/libexec/polkit-mate-authentication-agent-1" },
 { "sh", "-c", "xdg-user-dirs-update" },
 { "sh", "-c", "xdg-user-dirs-gtk-update" },
@@ -274,25 +274,25 @@ bind({ "mod" },          "p",      "spawn-menu")
 -- works standalone like this, not just as part of "mod".
 
 	-- D77 --
-bind({ "super" }, "space", "spawn", { cmd = { "sh", "-c", "qsd77 -c utumno launcher" } })
-bind({ "super" }, "a", "spawn", { cmd = { "sh", "-c", "qsd77 -c utumno ollama" } })
-bind({ "super" }, "t", "spawn", { cmd = { "sh", "-c", "qsd77 -c utumno locker" } })
-bind({ "super" }, "x", "spawn", { cmd = { "sh", "-c", "qsd77 -c utumno session" } })
-bind({ "super" }, "y", "spawn", { cmd = { "sh", "-c", "qsd77 -c utumno wallpaper" } })
+bind({ "super" }, "space", "spawn", { cmd = { "frost", "launcher" } })
+bind({ "super" }, "a", "spawn", { cmd = { "frost", "dashboard" } })
+bind({ "super" }, "v", "spawn", { cmd = { "frost", "clipboard" } })
+bind({ "super" }, "t", "spawn", { cmd = { "frost", "lock" } })
+bind({ "super" }, "x", "spawn", { cmd = { "frost", "session" } })
+bind({ "super" }, "y", "spawn", { cmd = { "frost", "wallpaper" } })
 
 bind({ "super" }, "r", "spawn", { cmd = { "d77run" } })
 	-- D77 --
 
 -- Media keys — dedicated hardware keys, so no modifier needed (they can't
 -- collide with anything text-related; `mods = {}` means "bare key").
--- Via ALSA (amixer); swap "Master" for whatever `amixer scontrols` lists
--- on your system if it differs, or for
--- "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+-/mute-toggle" (PipeWire) /
--- "pactl set-sink-volume/set-sink-mute @DEFAULT_SINK@ ..." (PulseAudio via
--- pactl) if ALSA isn't what your system actually mixes through.
-bind({}, "XF86AudioRaiseVolume", "spawn", { cmd = { "amixer", "-q", "set", "Master", "5%+" } })
-bind({}, "XF86AudioLowerVolume", "spawn", { cmd = { "amixer", "-q", "set", "Master", "5%-" } })
-bind({}, "XF86AudioMute",        "spawn", { cmd = { "amixer", "-q", "set", "Master", "toggle" } })
+-- Through Frost, which changes the level (wpctl/brightnessctl) and shows
+-- its on-screen display.
+bind({}, "XF86AudioRaiseVolume",  "spawn", { cmd = { "frost", "volume-up" } })
+bind({}, "XF86AudioLowerVolume",  "spawn", { cmd = { "frost", "volume-down" } })
+bind({}, "XF86AudioMute",         "spawn", { cmd = { "frost", "volume-mute" } })
+bind({}, "XF86MonBrightnessUp",   "spawn", { cmd = { "frost", "brightness-up" } })
+bind({}, "XF86MonBrightnessDown", "spawn", { cmd = { "frost", "brightness-down" } })
 
 -- Screenshot (grim, wlr-screencopy-based) -- Print Screen, whole output(s),
 -- saved to ~/screenshot-<timestamp>.png. Wrapped in "sh -c" because spawn()

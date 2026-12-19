@@ -830,14 +830,16 @@ build_variant() {
 			# wasp (like spitfire) creates XWayland itself via wlroots --
 			# xorg-server-xwayland is a hard package dependency of wasp
 			# itself, listed here too just for readability alongside the
-			# rest of this line; no xwayland-satellite needed. utumno is
-			# pure Qt6/QML and talks to NetworkManager directly (no
-			# applet needed), same as spitfire. wasp-portals.conf (shipped
+			# rest of this line; no xwayland-satellite needed. The shell
+			# is frost (package frost-d77, which brings cliphist, eww and
+			# atop); matugen makes its palette and amorphis-idle (package
+			# amorphis) starts its lock screen. utumno is only here for
+			# the login screen (include_greetd). wasp-portals.conf (shipped
 			# by the wasp package) routes Secret to gnome-keyring and
 			# ScreenCast/Screenshot to wlr explicitly, hence
 			# xdg-desktop-portal-wlr below. wmenu provides wmenu-run,
 			# wasp.menu's default in config.lua.
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty awww dunst gnome-keyring kantele mate-polkit noto-fonts-emoji nwg-look ollama pavucontrol qsd77 qt5-wayland qt6-shadertools qt6-wayland swayidle upower utumno wasp wayland-devel wayland-protocols wireless_tools wlopm wmenu xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty amorphis awww dunst frost-d77 gnome-keyring grim kantele matugen mate-polkit noto-fonts-emoji nwg-look ollama pavucontrol qt5-wayland qt6-wayland upower wasp wayland-devel wayland-protocols wireless_tools wlopm wmenu xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		wayfire)

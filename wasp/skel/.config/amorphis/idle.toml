@@ -1,0 +1,24 @@
+# Read by amorphis-idle, started from wasp.autostart in
+# ~/.config/wasp/config.lua. Timeouts are in seconds; restart it to apply.
+
+# Lock with Frost's lock screen, the same as super+t.
+[[rule]]
+timeout = 300
+command = "frost lock"
+
+# Then turn the screen off, and back on with any input.
+[[rule]]
+timeout = 330
+command = "wlopm --off '*'"
+resume_command = "wlopm --on '*'"
+
+# Lock before suspending too (closing the lid, for example).
+[suspend]
+command = "frost lock"
+
+# Optional inhibition settings.
+# [inhibit]
+# Accept org.freedesktop.ScreenSaver requests on the session bus.
+# dbus = true
+# Use playerctl to detect playback in these MPRIS players.
+# players = ["mpv", "vlc"]
