@@ -719,12 +719,6 @@ build_variant() {
 			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $DMS_CORE $CALAMARES cliphist dux-calendar dux-edit dux-files dux-icons dux-search dms gnome-keyring grim ImageMagick kitty matugen niri-d77 niri-settings pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus dsearch NetworkManager polkitd power-profiles-daemon"
 		;;
-		niri-noctalia)
-			COMMON=yes
-			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS ${D77_CORE/ pcmanfm / } $LUCIOLE_PKGS $CALAMARES gnome-keyring grim ImageMagick kitty mate-polkit matugen niri-d77 niri-settings noctalia-shell pavucontrol qt5-wayland qt6-multimedia qt6-wayland swaybg swayidle swayimg upower wayland-devel wayland-protocols wlsunset xdg-desktop-portal-gnome xdg-desktop-portal-gtk xorg-server-xwayland xwayland-satellite"
-			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
-		;;
 		niri-pmmac)
 			# pmMac on Niri, as the pmmac variant was before it moved to
 			# spitfire: the skel's config.kdl includes pmMac's
