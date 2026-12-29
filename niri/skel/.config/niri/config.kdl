@@ -250,10 +250,7 @@ layout {
 // spawn-at-startup "alacritty" "-e" "fish"
 spawn-at-startup "pipewire"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
-spawn-at-startup "xwayland-satellite"
-environment {
-    DISPLAY ":1"
-}
+// Niri starts xwayland-satellite and sets DISPLAY by itself.
 spawn-at-startup "niri_1st"
 spawn-at-startup "sww"
 spawn-at-startup "dconf_niri"
@@ -262,7 +259,8 @@ spawn-at-startup "waybar"
 spawn-at-startup "nm-applet"
 spawn-at-startup "udiskie" "-at"
 spawn-at-startup "/usr/bin/octoxbps-notifier"
-spawn-at-startup "screenlock"
+// Idle lock and screen off, set in ~/.config/amorphis/idle.toml.
+spawn-at-startup "amorphis-idle"
 spawn-at-startup "wlsunset" "-l 41,6" "-L -8,62" //Porto, Portugal
 spawn-at-startup "xdg-user-dirs-update"
 spawn-at-startup "xdg-user-dirs-gtk-update"
@@ -378,7 +376,7 @@ binds {
     Mod+Shift+O { toggle-overview; }
     Mod+P { spawn "pcmanfm"; }
     Mod+S { spawn "kitty" "--class" "dropdown"; }
-    Mod+T { spawn "swaylock"; }
+    Mod+T { spawn "amorphis"; }
     Mod+X { spawn "fuzzel-power-menu"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.

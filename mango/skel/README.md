@@ -36,9 +36,9 @@ super + m -> quit mango
 
 ## Idle
 
-After 5 minutes without input the screen locks (swaylock), after 10 it
-turns off, and it always locks before suspending (swayidle, started from
-config.conf).
+After 5 minutes without input the screen locks (amorphis), after 10 it
+turns off, and it always locks before suspending (amorphis-idle, started
+from config.conf). Change the times in ~/.config/amorphis/idle.toml.
 
 ## Mango tweaks
 

@@ -605,7 +605,7 @@ build_variant() {
 		helium)
 			COMMON=yes
 			GREETD=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty amorphis awww grim helium-d77 hyprsunset mate-polkit niri-d77 niri-settings ollama qt5-wayland qt6-wayland xdg-desktop-portal-gnome xdg-desktop-portal-gtk"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty amorphis awww grim helium-d77 hyprsunset mate-polkit niri-d77 niri-settings ollama qt5-wayland qt6-wayland xdg-desktop-portal-gnome xdg-desktop-portal-gtk xwayland-satellite"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager ollama polkitd power-profiles-daemon"
 		;;
 		herbstluftwm)
@@ -686,7 +686,7 @@ build_variant() {
 			GREETD=yes
 			WAY=yes
 			FUZZEL=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES cliphist ImageMagick kitty mango mate-polkit qt5-wayland qt6-wayland swaybg wayland-devel wayland-protocols xdg-desktop-portal-wlr swayidle swaylock wlopm"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES amorphis cliphist ImageMagick kitty mango mate-polkit qt5-wayland qt6-wayland swaybg wayland-devel wayland-protocols xdg-desktop-portal-wlr wlopm"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		mango-dms)
@@ -710,7 +710,7 @@ build_variant() {
 			WAY=yes
 			NIRI=yes
 			FUZZEL=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES gnome-keyring grim ImageMagick kitty mate-polkit niri-d77 niri-settings qt5-wayland qt6-wayland swaybg swayidle swayimg swaylock swww xdg-desktop-portal-gnome xdg-desktop-portal-gtk wlopm"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES amorphis gnome-keyring grim ImageMagick kitty mate-polkit niri-d77 niri-settings qt5-wayland qt6-wayland swaybg swayimg swww xdg-desktop-portal-gnome xdg-desktop-portal-gtk"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		niri-dms)

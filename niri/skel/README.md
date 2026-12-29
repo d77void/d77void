@@ -28,6 +28,12 @@ super + q -> close window
 
 super + shift + o -> toggle overview
 
+## Idle
+
+After 5 minutes without input the screen locks (amorphis), after 10 it
+turns off, and it always locks before suspending (amorphis-idle, started
+from config.kdl). Change the times in ~/.config/amorphis/idle.toml.
+
 ## niri tweaks
 
 To alter the autostart programs, add/swap keybinds and keyboard layout configure ~/.config/niri/config.kdl ; the file is self explanatory and with several examples already configured.

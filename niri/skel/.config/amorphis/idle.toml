@@ -1,0 +1,17 @@
+# Read by amorphis-idle, started from ~/.config/niri/config.kdl. Timeouts are
+# in seconds; restart it to apply.
+
+# Lock, the same as super+t.
+[[rule]]
+timeout = 300
+command = "amorphis"
+
+# Then turn the screen off, and back on with any input.
+[[rule]]
+timeout = 600
+command = "niri msg action power-off-monitors"
+resume_command = "niri msg action power-on-monitors"
+
+# Lock before suspending too (closing the lid, for example).
+[suspend]
+command = "amorphis"
