@@ -458,7 +458,7 @@ globalkeys = gears.table.join(
               {description = "open Fuzzel menu", group = "d77"}),
     awful.key({ modkey,           }, "z", function () awful.spawn("fuzzel-power-menu") end,
               {description = "open Fuzzel power menu", group = "d77"}),
-    awful.key({ modkey, "Mod1"    }, "l", function () awful.spawn("swaylock") end,
+    awful.key({ modkey, "Mod1"    }, "l", function () awful.spawn("amorphis") end,
               {description = "lock screen", group = "d77"}),
     awful.key({ modkey,           }, "Return", function () awful.spawn(terminal) end,
               {description = "open a terminal", group = "launcher"}),
@@ -771,7 +771,9 @@ awful.spawn.with_shell("octoxbps-notifier")
 awful.spawn.with_shell("dunst")
 awful.spawn.with_shell("udiskie -a")
 awful.spawn.with_shell("wlsunset -l 41.16 -L -8.62 -T 6500 -t 4000")
-awful.spawn.with_shell("screenlock")
+-- Idle lock and screen off, set in ~/.config/amorphis/idle.toml. Only one
+-- instance, as this file runs again when somewm restarts.
+awful.spawn.with_shell("pgrep -u $(id -u) -x amorphis-idle || exec amorphis-idle")
 awful.spawn.with_shell("xdg-user-dirs-update")
 awful.spawn.with_shell("xdg-user-dirs-gtk-update")
 awful.spawn.with_shell("~/./.auto.sh")

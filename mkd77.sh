@@ -339,7 +339,6 @@ include_niri() {
 	cp ./common/dconf_niri "$INCLUDEDIR"/usr/bin/
 	cp ./common/sww "$INCLUDEDIR"/usr/bin/
 	cp ./common/niri_1st "$INCLUDEDIR"/usr/bin/
-	cp ./common/screenlock "$INCLUDEDIR"/usr/bin/
 }
 
 include_pmmac() {
@@ -800,7 +799,7 @@ build_variant() {
 			COMMON=yes
 			GREETD=yes
 			NIRI=yes
-			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty d77-awesome-appmenu dunst fuzzel mate-polkit nwg-look somewm swayidle swaylock xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xterm xwayland-satellite wireless_tools wlsunset wlopm"
+			PKGS="$PKGS $XORG_PKGS $WAYLAND_PKGS $D77_CORE $CALAMARES alacritty amorphis d77-awesome-appmenu dunst fuzzel mate-polkit nwg-look somewm xdg-desktop-portal-gtk xdg-desktop-portal-wlr xorg-server-xwayland xterm xwayland-satellite wireless_tools wlsunset wlopm"
 			SERVICES="$SERVICES cupsd cups-browsed dbus NetworkManager polkitd power-profiles-daemon"
 		;;
 		spitfire)

@@ -1,0 +1,4 @@
+# Lock screen background. The path has to be absolute, so it points at the
+# copy in /etc/skel; amorphis uses its own background if it goes missing.
+image = "/etc/skel/Wallpaper/background2_locked.png"
+fit = "cover"
